@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace必须和Mapper接口全路径一致 -->
+<mapper namespace="com.elm.mapper.UserMapper">
+
+    <!-- 登录查询：根据userId和password查询用户 -->
+    <select id="login" resultType="User">
+        SELECT * FROM user
+        WHERE userId = #{userId} AND password = #{password} AND delTag = 1
+    </select>
+
+    <!-- 注册：新增用户 -->
+    <insert id="register" parameterType="User">
+        INSERT INTO user(userId, password, userName, userSex, delTag)
+        VALUES(#{userId}, #{password}, #{userName}, #{userSex}, 1)
+    </insert>
+
+    <!-- 根据用户ID查询用户 -->
+    <select id="getUserById" parameterType="String" resultType="User">
+        SELECT * FROM user WHERE userId = #{userId} AND delTag = 1
+    </select>
+</mapper>

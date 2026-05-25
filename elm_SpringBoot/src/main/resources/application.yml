@@ -1,0 +1,26 @@
+# Spring全局配置
+spring:
+  # 数据库连接配置（替换为你的MySQL用户名和密码）
+  datasource:
+    url: jdbc:mysql://localhost:3306/elm_second?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root  # 你的MySQL用户名（默认root）
+    password: 123456  # 你的MySQL密码
+    driver-class-name: com.mysql.cj.jdbc.Driver  # MySQL驱动类
+# MyBatis配置
+#mybatis:
+#  mapper-locations: classpath:mybatis/*.xml  # Mapper.xml文件存放路径
+#  type-aliases-package: com.elm.entity    # 实体类别名包（简化XML中的类路径）
+#  configuration:
+#    map-underscore-to-camel-case: true       # 下划线转驼峰（如数据库字段user_id转实体userId）
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印SQL日志（调试用）
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.elm.entity
+# 服务器配置
+server:
+  port: 8080  # 后端服务端口
+logging:
+  level:
+    # 打印 MyBatis 执行日志（含 Mapper 绑定过程）
+    com.elm.mapper: debug
+    org.apache.ibatis: debug

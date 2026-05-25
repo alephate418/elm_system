@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elm.mapper.BusinessMapper">
+
+    <!-- 根据分类ID查询商家 -->
+    <select id="getBusinessByOrderTypeId" parameterType="Integer" resultType="Business">
+        SELECT * FROM business WHERE orderTypeId = #{orderTypeId}
+    </select>
+
+    <!-- 根据商家ID查询商家详情 -->
+    <select id="getBusinessById" parameterType="Integer" resultType="Business">
+        SELECT * FROM business WHERE businessId = #{businessId}
+    </select>
+
+    <!-- 模糊查询商家 -->
+    <select id="searchBusiness" parameterType="String" resultType="Business">
+        SELECT * FROM business WHERE businessName LIKE CONCAT('%', #{keyword}, '%')
+    </select>
+
+    <select id="getAllBusiness" resultType="com.elm.entity.Business">
+        SELECT * FROM business
+    </select>
+
+</mapper>
